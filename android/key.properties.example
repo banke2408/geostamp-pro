@@ -1,0 +1,4 @@
+storeFile=/absolute/path/to/upload.p12
+keyAlias=geostamp-upload
+storePassword=REPLACE_LOCALLY
+keyPassword=REPLACE_LOCALLY

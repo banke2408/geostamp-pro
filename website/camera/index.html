@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Camera · GeoStamp Pro</title>
+<meta name="theme-color" content="#101617">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GeoStamp Pro">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/assets/app-180.png">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/camera/camera.css">
+<script type="module" src="/camera/camera.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true">
+<symbol id="cameraIcon" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 2v11q0 2-2 2H4q-2 0-2-2V8q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="shareIcon" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v12h16V10h-2"/></symbol>
+</svg>
+<main>
+<header>
+ <a href="/" aria-label="GeoStamp Pro home"><img src="/assets/mark.svg" alt="" width="30" height="30">GeoStamp<span>Pro</span></a>
+ <button id="help" class="round" aria-label="Help and installation"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1"/></svg></button>
+</header>
+<div class="display" id="display">
+ <div id="sample">
+  <img src="/assets/braies.webp" alt="Example stamp with a map and address at Lago di Braies">
+  <span>Sample photo</span>
+  <canvas id="demoStamp" aria-hidden="true"></canvas>
+ </div>
+ <div id="finder" hidden><video muted autoplay playsinline></video><canvas aria-hidden="true"></canvas></div>
+ <img id="result" alt="Your stamped photo" hidden>
+ <div id="busy" hidden role="status">Starting camera…</div>
+</div>
+<section id="setup">
+ <h1>Your GPS camera</h1>
+ <p>Photos stay on your device. <button id="customize">Logo &amp; stamp settings</button></p>
+</section>
+<div id="prefs">
+ <label><svg aria-hidden="true"><use href="#pin"/></svg><span id="geoText">Include GPS location</span><input type="checkbox" checked id="geo" autocomplete="off" aria-label="Include GPS location"><i></i></label>
+ <button class="round" id="edit" aria-label="Stamp settings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></button>
+</div>
+<div id="onlineRow">
+ <label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg><span>Map &amp; full address</span><input type="checkbox" id="online" checked autocomplete="off" aria-describedby="disclosure"><i></i></label>
+ <p id="disclosure">When you start, coordinates go via Vercel to Photon and map tiles come from OpenStreetMap. Switch off for offline use.</p>
+ <p id="placeStatus" aria-live="polite"></p>
+</div>
+<p id="failure" hidden></p>
+<p id="notice" role="status"></p>
+<div id="entry">
+ <button id="start" class="cta"><svg aria-hidden="true"><use href="#cameraIcon"/></svg><span>Start camera</span></button>
+ <button class="text" id="install">Add to Home Screen</button>
+</div>
+<div id="capture" hidden>
+ <button class="round" id="stop" aria-label="Stop camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+ <button id="shutter" aria-label="Take photo" disabled></button>
+ <button class="round" id="flip" aria-label="Switch camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8.5 8.5 0 0 0-14-3L3 9m0-6v6h6m-5 6a8.5 8.5 0 0 0 14 3l3-3m0 6v-6h-6"/></svg></button>
+</div>
+<div id="backup" hidden>
+ <input type="file" id="nativeFile" accept="image/*" capture="environment" hidden>
+ <button id="native" class="secondary">Use phone camera</button>
+ <small>Use a new photo. This option stamps the current time and available location when you finish.</small>
+</div>
+<section id="review" hidden>
+ <h1>Photo ready</h1>
+ <p id="reviewText"></p>
+ <div id="corrections">
+  <button id="addressEdit">Edit address</button>
+  <button id="retryPlace" hidden>Retry lookup</button>
+ </div>
+ <div class="exports">
+  <a class="secondary" id="download" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>Download</a>
+  <button class="cta" id="share"><svg aria-hidden="true"><use href="#shareIcon"/></svg>Share</button>
+ </div>
+ <small id="saveHint"></small>
+ <button id="again" class="text">Take another photo</button>
+</section>
+<noscript>Enable JavaScript to use the web camera.</noscript>
+</main>
+<dialog id="addressDialog">
+ <form id="addressForm">
+  <h2>Photo address</h2>
+  <label>Full address<textarea id="addressField" rows="5" maxlength="320" placeholder="Building, street, area, city, state, postal code, country"></textarea></label>
+  <p>Check the house number and street. Changes affect this photo only and stay on this device. Clear the field to remove the address.</p>
+  <button class="cta" type="submit">Apply to photo</button>
+  <button class="text" id="cancelEdit" type="button">Cancel</button>
+ </form>
+</dialog>
+<dialog id="options">
+ <form method="dialog">
+  <h2>Stamp settings</h2>
+  <label class="qrChoice"><input type="checkbox" id="locationQR" checked>Location QR code</label>
+  <p>Anyone who scans the code can open the photo’s GPS point in Google Maps.</p>
+  <fieldset>
+   <legend>Company logo</legend>
+   <input type="file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" hidden id="logoFile">
+   <div class="logoTools">
+    <canvas id="logoThumb" hidden aria-label="Selected company logo"></canvas>
+    <button type="button" class="secondary" id="chooseLogo">Choose logo</button>
+    <button type="button" id="removeLogo" hidden>Remove</button>
+   </div>
+   <p id="logoHint" role="status">Choose a PNG or JPEG. Your logo stays on this device.</p>
+  </fieldset>
+  <label>Custom label<input type="text" id="caption" maxlength="40" placeholder="e.g. Site 04" autocomplete="off"></label>
+  <label>Style<select id="theme"><option value="dark">Charcoal</option><option value="light">Paper</option></select></label>
+  <label>Position<select id="corner"><option value="bottom">Bottom edge</option><option value="top">Top edge</option></select></label>
+  <p>These settings apply to the next photo. The QR code requires GPS.</p>
+  <button class="cta">Done</button>
+ </form>
+</dialog>
+<dialog id="guide">
+ <form method="dialog">
+  <h2>Use on iPhone</h2>
+  <p><b>Install</b> · In Safari, tap Share, then Add to Home Screen and Add. If asked, choose Open as Web App.</p>
+  <p><b>Capture</b> · Tap Start camera. Allow camera and location access, or switch GPS off to stamp only the time. Map &amp; full address starts on. Use the sliders to choose your logo, QR code and stamp position. Check the address after capture, especially when GPS is approximate.</p>
+  <p><b>Save</b> · Tap Share, then Save Image, or press and hold the photo. Download saves a JPEG to Files. Save before leaving or taking another photo.</p>
+  <p><b>Privacy</b> · The stamp is visible to anyone with the image. Your photos stay on this device. With Map &amp; full address on, lookups send your GPS coordinates through Vercel to Photon and the map area to OpenStreetMap. Map and address data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Re-enable blocked permissions in Safari’s website settings.</p>
+  <button class="cta">Got it</button>
+ </form>
+</dialog>
+</body></html>

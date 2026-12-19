@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoStamp Pro — GPS Camera for iPhone and Android</title>
+<meta name="description" content="Stamp photos with coordinates, date and time. Open the free iPhone web camera or download the Android APK.">
+<meta name="theme-color" content="#faf9f5">
+<link rel="apple-touch-icon" href="/assets/app-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="android" viewBox="0 0 24 24"><path d="M2 18a10 10 0 0 1 20 0z" fill="currentColor" stroke="none"/><path d="m5 5 3 5m11-5-3 5"/><circle cx="7.5" cy="14" r="1" fill="white" stroke="none"/><circle cx="16.5" cy="14" r="1" fill="white" stroke="none"/></symbol>
+ <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<div class="mast">
+<header><div class="wrap bar">
+ <a class="logo" href="#top"><img src="assets/mark.svg" alt="" width="39" height="39">GeoStamp<span>Pro</span></a>
+ <nav id="nav" aria-label="Main"><a href="#features">Features</a><a href="#install">How to install</a><a href="#faq">FAQ</a></nav>
+ <a class="github" href="https://github.com/banke2408/geostamp-pro" target="_blank" rel="noopener">
+ <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .6a11.6 11.6 0 0 0-3.67 22.61c.58.1.79-.26.79-.57v-2.21c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.39.97.1-.75.41-1.27.74-1.56-2.57-.3-5.28-1.29-5.28-5.73a4.5 4.5 0 0 1 1.2-3.11c-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07a4.48 4.48 0 0 1 1.2 3.11c0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.24c0 .32.2.68.8.57A11.6 11.6 0 0 0 12 .6Z"/></svg>
+ GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg></a>
+ <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main class="wrap hero">
+ <div class="intro">
+ <div class="eyebrow"><i></i>GPS camera for iPhone &amp; Android</div>
+ <h1>Capture the view.<br><em>Stamp the place.</em></h1>
+ <p class="lead">Stamp photos with a map, street address, GPS coordinates, date and time. No account needed.</p>
+ <div class="platforms" role="group" aria-label="Choose your phone">
+  <button id="androidTab" aria-pressed="true"><svg aria-hidden="true"><use href="#android"/></svg>Android</button>
+  <button id="iosTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg>iPhone</button>
+ </div>
+ <div class="actions">
+  <div class="direct" id="webPanel" hidden>
+   <a class="primary" href="/camera/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 2v11q0 2-2 2H4q-2 0-2-2V8q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg>Open Camera</a>
+   <div class="meta">iPhone web app <b>·</b> No install needed</div>
+  </div>
+  <div class="direct" id="apkPanel">
+   <a id="apk" class="primary" href="https://github.com/banke2408/geostamp-pro/raw/refs/heads/main/GeoStamp-Pro-arm64.apk" download="GeoStamp-Pro-arm64.apk"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
+   <div class="meta"><svg aria-hidden="true"><use href="#android"/></svg>Android 7.0+<b>·</b>26 MB<b>·</b>v1.0.0</div>
+  </div>
+  <div class="sep"><span>or</span></div>
+  <button id="qr" aria-haspopup="dialog" aria-label="Enlarge download QR code"><img src="assets/download.png" width="122" height="122" alt=""><span>Scan to download</span></button>
+ </div>
+ </div>
+ <figure aria-label="Example of a photo with a GPS stamp">
+  <img class="lake" src="assets/braies.webp" width="1400" height="1440" alt="A wooden boathouse and rowboats on Lago di Braies below the Dolomites" fetchpriority="high">
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="gps"><span></span> GPS ± 4 m</div>
+  <svg viewBox="0 0 64 64" class="compass" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#132022" fill-opacity=".45" stroke="#fffa" stroke-width="1"/><circle cx="32" cy="32" r="26" stroke-dasharray="1 5.81" stroke-width="3"/><text x="32" y="17" text-anchor="middle" fill="white" stroke="none" font-size="10" font-weight="700">N</text><g transform="rotate(28 32 34)" stroke="none"><path fill="#ff6027" d="M32 14l-6 20h12Z"/><path fill="white" d="M32 54l-6-20h12Z"/></g></svg>
+  <figcaption>
+   <img src="assets/map.svg" alt="" width="90" height="90">
+   <div><strong>Lago di Braies, Italy</strong><span>46.6947° N &nbsp; 12.0854° E</span><span>14 Jun 2026 &nbsp;·&nbsp; 08:42 AM</span></div>
+  </figcaption>
+ </figure>
+</main>
+</div>
+<section id="features" aria-label="Features">
+<div class="wrap features">
+ <article><svg aria-hidden="true"><use href="#target"/></svg><div><h2>GPS stamps</h2><p>Show where and when you took each photo.</p></div></article>
+ <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><div><h2>Custom layouts</h2><p>Add your logo, a custom label and a location QR code.</p></div></article>
+ <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2l20 20M8.3 5A16 16 0 0 1 22 8M2 8a17 17 0 0 1 2.8-1.7M6 12a10 10 0 0 1 3.2-1.7M14.5 10.2A11 11 0 0 1 18 12M9.4 16a4.6 4.6 0 0 1 5.2 0M12 20h.01"/></svg><div><h2>Works offline</h2><p>Stamp coordinates without mobile data.</p></div></article>
+ <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q8 5 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5Q16 5 12 2Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg><div><h2>Private by default</h2><p>Keep photos on your phone. No account needed.</p></div></article>
+</div>
+</section>
+<div class="wrap info">
+<section id="install">
+ <h2>How to install</h2>
+ <div class="install-tabs" role="group" aria-label="Installation instructions"><button aria-pressed="true">Android</button><button aria-pressed="false">iPhone</button></div>
+ <ol id="iosSteps" hidden>
+  <li><strong>Open in Safari</strong><p>Tap <a href="/camera/">Open Camera</a> or scan the iPhone QR code. You can use the web app immediately.</p></li>
+  <li><strong>Add to Home Screen</strong><p>For quick access, tap Share in Safari on the camera page, choose Add to Home Screen, then Add.</p></li>
+  <li><strong>Take your first photo</strong><p>Tap Start camera and allow access. GPS, map and address start on. Use Stamp settings to choose your logo and QR code. Check the address before sharing. After capture, tap Share and choose Save Image to keep it in Photos.</p></li>
+ </ol>
+ <ol id="androidSteps">
+  <li><strong>Download the APK</strong><p>On an ARM64 phone running Android 7.0 or later, tap <a href="https://github.com/banke2408/geostamp-pro/raw/refs/heads/main/GeoStamp-Pro-arm64.apk" download="GeoStamp-Pro-arm64.apk">Download APK</a>. On a computer, scan the QR code with your phone.</p></li>
+  <li><strong>Open the file</strong><p>Find GeoStamp-Pro-arm64.apk in Downloads. If Android asks, allow your browser or file manager to install apps from this source.</p></li>
+  <li><strong>Tap Install</strong><p>Open GeoStamp Pro and allow camera access. Allow location while using the app to add GPS stamps. You can switch off the installation permission afterward.</p></li>
+ </ol>
+</section>
+<section id="faq">
+ <h2>Frequently asked questions</h2>
+ <details><summary>Is GeoStamp Pro free?</summary><p>Yes. Both the iPhone web app and the Android APK are free to download and use. You don’t need a GitHub account or a payment method.</p></details>
+ <details><summary>Which phones are supported?</summary><p>On iPhone, use the <a href="/camera/">web camera</a> in Safari. The APK is for ARM64 phones running Android 7.0 or later.</p></details>
+ <details><summary>What works without internet?</summary><p>After the web camera is cached, you can take photos and add time and available GPS coordinates offline. New maps and automatic street addresses require internet. You can type an address after taking a GPS photo offline.</p></details>
+ <details><summary>Who can see my location?</summary><p>Your captures stay on your phone unless you share or export them. Anyone who sees a stamped photo can read the location on it. The web app processes photos locally. Map &amp; full address is on by default. When you start the camera, it sends coordinates through Vercel to Photon and requests map tiles from OpenStreetMap. Optional Android lookups send location information to the relevant service.</p></details>
+ <details><summary>How do I verify my download?</summary><p>Compare the file’s SHA-256 checksum with the one in the <a href="https://github.com/banke2408/geostamp-pro/releases/tag/v1.0.0">GitHub release notes</a> for version 1.0.0.</p></details>
+</section>
+</div>
+<footer class="wrap"><a href="#top" class="logo"><img src="assets/mark.svg" alt="" width="28" height="28">GeoStamp<span>Pro</span></a><small>Photo by <a href="https://unsplash.com/photos/grey-wooden-cabin-near-body-of-water-JEBqFu2AOOA">Samuele Errico Piccarini on Unsplash</a></small></footer>
+<dialog aria-labelledby="qr-title">
+ <form method="dialog"><button aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+ <h2 id="qr-title">Scan to download</h2>
+ <img src="assets/download.png" width="282" height="282" alt="QR code for the signed GeoStamp Pro APK">
+ <p>GeoStamp Pro 1.0.0 · Android ARM64</p>
+ <a href="assets/download.png" download="GeoStamp-Pro-QR.png">Save QR code</a>
+</dialog>
+</body></html>
